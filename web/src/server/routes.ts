@@ -11,6 +11,7 @@ import {
   MetricsPayload,
 } from "../shared/types.js";
 import { fetchNasaNeoFeed } from "./nasaService.js";
+import { createAuthRouter, requireAuth } from "./auth.js";
 import { PythonInferenceBridge } from "./pythonBridge.js";
 
 interface WorkerHealthPayload {
@@ -21,6 +22,8 @@ interface WorkerHealthPayload {
 
 export function createApiRouter(bridge: PythonInferenceBridge, argusRoot: string): Router {
   const router = Router();
+
+  router.use("/auth", createAuthRouter());
 
   const getApiKey = (): string => process.env.NASA_API_KEY?.trim() || "";
 
@@ -44,7 +47,7 @@ export function createApiRouter(bridge: PythonInferenceBridge, argusRoot: string
     }
   });
 
-  router.get("/metrics", async (_req, res) => {
+  router.get("/metrics", requireAuth, async (_req, res) => {
     try {
       const [metricsRaw, workerHealth] = await Promise.all([
         fs.readFile(path.join(argusRoot, "argus_metrics.json"), "utf8"),
@@ -144,7 +147,7 @@ export function createApiRouter(bridge: PythonInferenceBridge, argusRoot: string
     }
   });
 
-  router.get("/dataset/overview", async (_req, res) => {
+  router.get("/dataset/overview", requireAuth, async (_req, res) => {
     try {
       const overview = await bridge.call<DatasetOverviewResponse>("dataset_overview", {}, 45_000);
       res.json(overview);
@@ -155,7 +158,7 @@ export function createApiRouter(bridge: PythonInferenceBridge, argusRoot: string
     }
   });
 
-  router.get("/dataset/approaches", async (req, res) => {
+  router.get("/dataset/approaches", requireAuth, async (req, res) => {
     const date = typeof req.query.date === "string" ? req.query.date : "";
     const search = typeof req.query.search === "string" ? req.query.search : "";
     const hazardous = typeof req.query.hazardous === "string" ? req.query.hazardous : "all";
@@ -176,7 +179,7 @@ export function createApiRouter(bridge: PythonInferenceBridge, argusRoot: string
     }
   });
 
-  router.get("/assets/tree", async (_req, res) => {
+  router.get("/assets/tree", requireAuth, async (_req, res) => {
     const treePath = path.join(argusRoot, "argus_tree.png");
     try {
       await fs.access(treePath);

@@ -1,7 +1,32 @@
 import { useEffect, useState } from "react";
 import { MetricsPayload } from "@shared/types";
 import { Activity, AlertTriangle } from "lucide-react";
-import { fetchMetrics } from "../api";
+import { fetchMetrics, fetchTreeImageUrl } from "../api";
+
+function TreeImage() {
+  const [url, setUrl] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let created: string | null = null;
+    let live = true;
+    fetchTreeImageUrl()
+      .then((u) => {
+        created = u;
+        if (live) setUrl(u);
+        else URL.revokeObjectURL(u);
+      })
+      .catch((err) => live && setError(err instanceof Error ? err.message : "Could not load the tree image."));
+    return () => {
+      live = false;
+      if (created) URL.revokeObjectURL(created);
+    };
+  }, []);
+
+  if (error) return <p className="panel-subtitle">{error}</p>;
+  if (!url) return <p className="panel-subtitle">Loading tree image...</p>;
+  return <img src={url} alt="Argus Random Forest Decision Tree" style={{ maxWidth: "100%", height: "auto", display: "block" }} />;
+}
 
 export function ModelCardView() {
   const [metrics, setMetrics] = useState<MetricsPayload | null>(null);
@@ -232,7 +257,7 @@ export function ModelCardView() {
         </div>
         {showTree && (
           <div style={{ overflowX: "auto", borderRadius: 10, border: "1px solid var(--border-subtle)", background: "#fff", padding: 10 }}>
-            <img src="/api/assets/tree" alt="Argus Random Forest Decision Tree" style={{ maxWidth: "100%", height: "auto", display: "block" }} />
+            <TreeImage />
           </div>
         )}
       </div>

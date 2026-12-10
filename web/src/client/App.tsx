@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { HealthResponse } from "@shared/types";
 import { fetchHealth } from "./api";
+import { AuthGate } from "./components/AuthGate";
 import { DatasetView } from "./components/DatasetView";
 import { LiveRadarView } from "./components/LiveRadarView";
 import { ModelCardView } from "./components/ModelCardView";
@@ -81,8 +82,16 @@ export function App() {
 
       {tab === "live" && <LiveRadarView onNavigateDataset={() => setTab("dataset")} />}
       {tab === "simulator" && <SimulatorView />}
-      {tab === "dataset" && <DatasetView />}
-      {tab === "model" && <ModelCardView />}
+      {tab === "dataset" && (
+        <AuthGate section="Dataset">
+          <DatasetView />
+        </AuthGate>
+      )}
+      {tab === "model" && (
+        <AuthGate section="Model">
+          <ModelCardView />
+        </AuthGate>
+      )}
     </div>
   );
 }
