@@ -13,3 +13,7 @@ env/
 
 # Unrequired scripts
 fun/
+
+# Web GUI (Node.js / TypeScript)
+web/node_modules/
+web/dist/
