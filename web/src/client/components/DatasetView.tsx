@@ -154,7 +154,7 @@ export function DatasetView() {
             <button
               key={d.date}
               className="preset-btn mono"
-              style={dateFilter === d.date ? { borderColor: "var(--accent-cyan)", color: "var(--text-primary)" } : undefined}
+              style={dateFilter === d.date ? { borderColor: "var(--accent)", color: "var(--text-primary)" } : undefined}
               onClick={() => {
                 setDateFilter(d.date);
                 void runQuery({ date: d.date });

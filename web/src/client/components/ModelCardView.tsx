@@ -31,7 +31,7 @@ export function ModelCardView() {
       <div className="kpi-grid">
         <div className="kpi-card">
           <div className="kpi-label">Held-Out ROC-AUC</div>
-          <div className="kpi-value mono" style={{ color: "var(--accent-cyan)" }}>
+          <div className="kpi-value mono" style={{ color: "var(--accent)" }}>
             {holdout.roc_auc.toFixed(3)}
           </div>
           <div className="kpi-hint">20% unseen asteroids (grouped split)</div>
@@ -73,7 +73,7 @@ export function ModelCardView() {
           <div className="panel-header">
             <div>
               <h3 className="panel-title">
-                <Activity size={16} color="var(--accent-cyan)" /> Feature Importance (Impurity)
+                <Activity size={16} color="var(--accent)" /> Feature Importance (Impurity)
               </h3>
               <p className="panel-subtitle">Deterministic physical features from argus_core.featurize</p>
             </div>
@@ -167,7 +167,7 @@ export function ModelCardView() {
                     <td className="mono" style={{ fontWeight: 600 }}>{band}</td>
                     <td className="mono">{s.count.toLocaleString()}</td>
                     <td className="mono">{s.mean_predicted !== null ? `${(s.mean_predicted * 100).toFixed(1)}%` : "—"}</td>
-                    <td className="mono" style={{ color: "var(--accent-cyan)", fontWeight: 700 }}>
+                    <td className="mono" style={{ color: "var(--accent)", fontWeight: 700 }}>
                       {s.observed_hazardous_rate !== null ? `${(s.observed_hazardous_rate * 100).toFixed(1)}%` : "—"}
                     </td>
                   </tr>

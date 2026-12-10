@@ -107,7 +107,7 @@ export function SimulatorView() {
         <div className="panel-header">
           <div>
             <h2 className="panel-title">
-              <Sliders size={17} color="var(--accent-cyan)" /> What-If Asteroid Simulator
+              <Sliders size={17} color="var(--accent)" /> What-If Asteroid Simulator
             </h2>
             <p className="panel-subtitle">
               Probe Argus&apos;s calibrated Random Forest + exact Shapley attribution in real time

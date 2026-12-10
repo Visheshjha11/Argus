@@ -1,0 +1,56 @@
+.rg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.rg__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.rg[data-dragging] .rg__canvas {
+  cursor: grabbing;
+}
+
+.rg__canvas:focus-visible {
+  outline: 2px solid var(--rg-arc);
+  outline-offset: -2px;
+}
+
+.rg__tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 14px));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--rg-ground, #05070d) 78%, #1b2433);
+  border: 1px solid color-mix(in srgb, var(--rg-arc) 45%, transparent);
+  font-size: 0.74rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+}
+
+.rg__tip span {
+  color: var(--rg-muted);
+}
+
+.rg__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

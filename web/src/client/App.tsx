@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { HealthResponse } from "@shared/types";
-import { BarChart3, Database, Orbit, Radar, Sliders } from "lucide-react";
 import { fetchHealth } from "./api";
 import { DatasetView } from "./components/DatasetView";
 import { LiveRadarView } from "./components/LiveRadarView";
@@ -8,6 +7,13 @@ import { ModelCardView } from "./components/ModelCardView";
 import { SimulatorView } from "./components/SimulatorView";
 
 type TabId = "live" | "simulator" | "dataset" | "model";
+
+const TABS: { id: TabId; label: string }[] = [
+  { id: "live", label: "Home" },
+  { id: "simulator", label: "Simulator" },
+  { id: "dataset", label: "Dataset" },
+  { id: "model", label: "Model" },
+];
 
 export function App() {
   const [tab, setTab] = useState<TabId>("live");
@@ -24,48 +30,43 @@ export function App() {
     })();
   }, []);
 
+  const modelState = health?.worker_ready ? "ok" : healthError ? "err" : "warn";
+  const modelText = health?.worker_ready
+    ? `Model ready (scikit-learn ${health.model_meta.sklearn_version})`
+    : healthError
+      ? "Model worker offline"
+      : "Model warming up";
+  const keyState = health?.nasa_key_configured ? "ok" : "warn";
+  const keyText = health?.nasa_key_configured ? "NASA API key ready" : "NASA API key missing";
+
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${tab === "live" ? "is-live" : ""}`}>
       <header className="topbar">
         <div className="brand">
-          <div className="brand-mark">
-            <Orbit size={21} />
-          </div>
-          <div>
-            <h1 className="brand-title">ARGUS // NEO RISK INTELLIGENCE</h1>
-            <p className="brand-sub">
-              Calibrated Random Forest + Exact Shapley Attribution · TypeScript / Node.js GUI
-            </p>
-          </div>
+          <h1 className="brand-title">Argus</h1>
         </div>
 
         <nav className="nav-tabs" aria-label="Primary sections">
-          <button className={`nav-tab ${tab === "live" ? "active" : ""}`} onClick={() => setTab("live")}>
-            <Radar size={15} /> Live Radar
-          </button>
-          <button className={`nav-tab ${tab === "simulator" ? "active" : ""}`} onClick={() => setTab("simulator")}>
-            <Sliders size={15} /> What-If Simulator
-          </button>
-          <button className={`nav-tab ${tab === "dataset" ? "active" : ""}`} onClick={() => setTab("dataset")}>
-            <Database size={15} /> Historical Dataset
-          </button>
-          <button className={`nav-tab ${tab === "model" ? "active" : ""}`} onClick={() => setTab("model")}>
-            <BarChart3 size={15} /> Model Card
-          </button>
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              className={`nav-tab ${tab === t.id ? "active" : ""}`}
+              aria-current={tab === t.id ? "page" : undefined}
+              onClick={() => setTab(t.id)}
+            >
+              {t.label}
+            </button>
+          ))}
         </nav>
 
         <div className="status-pills">
-          <span className="status-pill">
-            <span className={`status-dot ${health?.worker_ready ? "ok" : healthError ? "err" : "warn"}`} />
-            {health?.worker_ready
-              ? `Model Ready (sklearn ${health.model_meta.sklearn_version})`
-              : healthError
-                ? "Worker Offline"
-                : "Warming Model..."}
+          <span className="status" role="status" title={modelText} aria-label={modelText} tabIndex={0}>
+            <i className={`status-dot ${modelState}`} />
+            Model
           </span>
-          <span className="status-pill">
-            <span className={`status-dot ${health?.nasa_key_configured ? "ok" : "warn"}`} />
-            {health?.nasa_key_configured ? "NASA API Key Ready" : "No NASA_API_KEY"}
+          <span className="status" role="status" title={keyText} aria-label={keyText} tabIndex={0}>
+            <i className={`status-dot ${keyState}`} />
+            NASA key
           </span>
         </div>
       </header>
@@ -73,7 +74,7 @@ export function App() {
       {healthError && (
         <div className="alert-banner alert-error">
           <div>
-            <strong>Inference Engine Error:</strong> {healthError}
+            <strong>Inference engine error:</strong> {healthError}
           </div>
         </div>
       )}
