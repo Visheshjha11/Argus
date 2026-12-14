@@ -110,7 +110,7 @@ export function SimulatorView() {
               <Sliders size={17} color="var(--accent)" /> What-If Asteroid Simulator
             </h2>
             <p className="panel-subtitle">
-              Probe Argus&apos;s calibrated Random Forest + exact Shapley attribution in real time
+              Probe Argus&apos;s calibrated Random Forest + attribution in real time
             </p>
           </div>
           {loading && <span className="badge badge-neutral">Computing...</span>}

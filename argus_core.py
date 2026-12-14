@@ -84,10 +84,7 @@ def featurize(raw: pd.DataFrame) -> pd.DataFrame:
     out["log_miss_ld"] = np.log10(miss / LUNAR_DISTANCE_KM)
     out["log_energy_mt"] = np.log10(impact_energy_mt(d, v))
 
-    # Encodes the published PHA definition as seen through ONE observation.
-    # miss distance >= MOID always, so (H <= 22 and miss <= 0.05 AU) proves
-    # the object is a PHA. This is domain knowledge, not the label: the label
-    # also covers objects whose MOID is small but whose pass was distant.
+    
     out["log_miss_over_pha"] = np.log10(miss / PHA_MOID_KM)
     out["pha_single_pass"] = (
         (out["magnitude"] <= PHA_H_MAX) & (miss <= PHA_MOID_KM)
@@ -100,18 +97,7 @@ def featurize(raw: pd.DataFrame) -> pd.DataFrame:
 # ============================================================
 
 def load_dataset(path: str):
-    """
-    Load the CSV produced by collect_dataset.py.
-
-    Returns (frame, report). frame has RAW_COLUMNS + hazardous + asteroid_id.
-    Cleaning performed:
-      * rows without asteroid_id are legacy train.py output (diameter in
-        metres, no identity) and are dropped; mixing them in corrupts units
-      * collect_dataset.py stores diameter in km -> converted to metres
-      * non-finite and non-physical rows are dropped
-      * repeated (asteroid, date) rows from the collector's resume bug are
-        dropped
-    """
+    
     df = pd.read_csv(path)
     report = {"rows_raw": int(len(df))}
 
@@ -235,15 +221,7 @@ def percentile_of(value, reference, key) -> float:
 # ============================================================
 
 def shapley_attribution(model, raw_row: dict, background: pd.DataFrame) -> dict:
-    """
-    Exact Shapley values of the model's hazardous probability, with players
-    {Size, Speed, Distance} and marginal imputation from a background sample
-    of the training population.
-
-    Values are in probability units and satisfy
-        baseline + sum(contributions) == model probability for this object.
-    With 3 players that is 8 coalitions, so it is exact, not sampled.
-    """
+    
     names = list(PLAYERS)
     n = len(names)
     masks = list(itertools.product([0, 1], repeat=n))

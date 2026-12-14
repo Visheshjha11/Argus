@@ -52,6 +52,7 @@ export function ApproachScatterPlot({
   const xTicks = [0.2, 1, 5, 19.5, 50, 200].filter(
     (v) => Math.log10(v) >= minX && Math.log10(v) <= maxX
   );
+  
   const yTicks = [5, 20, 140, 500, 2000].filter(
     (v) => Math.log10(v) >= minY && Math.log10(v) <= maxY
   );

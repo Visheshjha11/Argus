@@ -29,8 +29,6 @@ NASA_API_URL = "https://api.nasa.gov/neo/rest/v1/feed"
 
 MAX_DISPLAY = 10
 
-# Calibrated probability at which the ML layer calls an object hazardous.
-# Matches the lower edge of the MEDIUM band in the README.
 ML_FLAG_THRESHOLD = 0.40
 
 WRAP_WIDTH = 78
