@@ -1,0 +1,8 @@
+# Dependencies for the Vercel Python function (api/index.py).
+# Keep scikit-learn pinned: argus_model.pkl is rejected on a different minor version.
+fastapi>=0.115
+requests>=2.31
+numpy>=1.26
+pandas>=2.2
+joblib>=1.4
+scikit-learn==1.9.1
